@@ -2727,7 +2727,7 @@ var _VirtualDom_mapEventTuple = F2(function(func, tuple)
 var _VirtualDom_mapEventRecord = F2(function(func, record)
 {
 	return {
-		p: func(record.p),
+		r: func(record.r),
 		Q: record.Q,
 		N: record.N
 	}
@@ -2997,7 +2997,7 @@ function _VirtualDom_makeCallback(eventNode, initialHandler)
 		// 3 = Custom
 
 		var value = result.a;
-		var message = !tag ? value : tag < 3 ? value.a : value.p;
+		var message = !tag ? value : tag < 3 ? value.a : value.r;
 		var stopPropagation = tag == 1 ? value.b : tag == 3 && value.Q;
 		var currentEventNode = (
 			stopPropagation && event.stopPropagation(),
@@ -4005,7 +4005,7 @@ var _Browser_document = _Debugger_document || F4(function(impl, flagDecoder, deb
 				bodyNode = _VirtualDom_applyPatches(bodyNode, currNode, patches, sendToApp);
 				currNode = nextNode;
 				_VirtualDom_divertHrefToApp = 0;
-				(title !== doc.r) && (_VirtualDom_doc.title = title = doc.r);
+				(title !== doc.n) && (_VirtualDom_doc.title = title = doc.n);
 			});
 		}
 	);
@@ -6258,7 +6258,7 @@ var $elm$core$Platform$Cmd$batch = _Platform_batch;
 var $elm$core$Platform$Cmd$none = $elm$core$Platform$Cmd$batch(_List_Nil);
 var $elm$url$Url$Parser$State = F5(
 	function (visited, unvisited, params, frag, value) {
-		return {v: frag, w: params, s: unvisited, n: value, z: visited};
+		return {w: frag, x: params, u: unvisited, o: value, A: visited};
 	});
 var $elm$url$Url$Parser$getFirstMatch = function (states) {
 	getFirstMatch:
@@ -6268,12 +6268,12 @@ var $elm$url$Url$Parser$getFirstMatch = function (states) {
 		} else {
 			var state = states.a;
 			var rest = states.b;
-			var _v1 = state.s;
+			var _v1 = state.u;
 			if (!_v1.b) {
-				return $elm$core$Maybe$Just(state.n);
+				return $elm$core$Maybe$Just(state.o);
 			} else {
 				if ((_v1.a === '') && (!_v1.b.b)) {
-					return $elm$core$Maybe$Just(state.n);
+					return $elm$core$Maybe$Just(state.o);
 				} else {
 					var $temp$states = rest;
 					states = $temp$states;
@@ -6382,11 +6382,11 @@ var $author$project$Main$PostDetail = function (a) {
 var $elm$url$Url$Parser$Parser = $elm$core$Basics$identity;
 var $elm$url$Url$Parser$mapState = F2(
 	function (func, _v0) {
-		var visited = _v0.z;
-		var unvisited = _v0.s;
-		var params = _v0.w;
-		var frag = _v0.v;
-		var value = _v0.n;
+		var visited = _v0.A;
+		var unvisited = _v0.u;
+		var params = _v0.x;
+		var frag = _v0.w;
+		var value = _v0.o;
 		return A5(
 			$elm$url$Url$Parser$State,
 			visited,
@@ -6399,11 +6399,11 @@ var $elm$url$Url$Parser$map = F2(
 	function (subValue, _v0) {
 		var parseArg = _v0;
 		return function (_v1) {
-			var visited = _v1.z;
-			var unvisited = _v1.s;
-			var params = _v1.w;
-			var frag = _v1.v;
-			var value = _v1.n;
+			var visited = _v1.A;
+			var unvisited = _v1.u;
+			var params = _v1.x;
+			var frag = _v1.w;
+			var value = _v1.o;
 			return A2(
 				$elm$core$List$map,
 				$elm$url$Url$Parser$mapState(value),
@@ -6440,11 +6440,11 @@ var $elm$url$Url$Parser$oneOf = function (parsers) {
 };
 var $elm$url$Url$Parser$s = function (str) {
 	return function (_v0) {
-		var visited = _v0.z;
-		var unvisited = _v0.s;
-		var params = _v0.w;
-		var frag = _v0.v;
-		var value = _v0.n;
+		var visited = _v0.A;
+		var unvisited = _v0.u;
+		var params = _v0.x;
+		var frag = _v0.w;
+		var value = _v0.o;
 		if (!unvisited.b) {
 			return _List_Nil;
 		} else {
@@ -6477,11 +6477,11 @@ var $elm$url$Url$Parser$slash = F2(
 var $elm$url$Url$Parser$custom = F2(
 	function (tipe, stringToSomething) {
 		return function (_v0) {
-			var visited = _v0.z;
-			var unvisited = _v0.s;
-			var params = _v0.w;
-			var frag = _v0.v;
-			var value = _v0.n;
+			var visited = _v0.A;
+			var unvisited = _v0.u;
+			var params = _v0.x;
+			var frag = _v0.w;
+			var value = _v0.o;
 			if (!unvisited.b) {
 				return _List_Nil;
 			} else {
@@ -6539,7 +6539,7 @@ var $author$project$Main$init = F3(
 			$author$project$Main$NotFound,
 			A2($elm$url$Url$Parser$parse, $author$project$Main$parser, url));
 		return _Utils_Tuple2(
-			{t: $elm$core$Dict$empty, F: key, m: route},
+			{v: $elm$core$Dict$empty, F: key, m: route},
 			function () {
 				if (route.$ === 1) {
 					var slug = route.a;
@@ -6648,7 +6648,7 @@ var $author$project$Main$update = F2(
 						A2($elm$url$Url$Parser$parse, $author$project$Main$parser, url));
 					if (newRoute.$ === 1) {
 						var slug = newRoute.a;
-						return A2($elm$core$Dict$member, slug, model.t) ? _Utils_Tuple2(
+						return A2($elm$core$Dict$member, slug, model.v) ? _Utils_Tuple2(
 							_Utils_update(
 								model,
 								{m: newRoute}),
@@ -6692,7 +6692,7 @@ var $author$project$Main$update = F2(
 					A2($elm$url$Url$Parser$parse, $author$project$Main$parser, url));
 				if (newRoute.$ === 1) {
 					var slug = newRoute.a;
-					return A2($elm$core$Dict$member, slug, model.t) ? _Utils_Tuple2(
+					return A2($elm$core$Dict$member, slug, model.v) ? _Utils_Tuple2(
 						_Utils_update(
 							model,
 							{m: newRoute}),
@@ -6718,7 +6718,7 @@ var $author$project$Main$update = F2(
 						_Utils_update(
 							model,
 							{
-								t: A3($elm$core$Dict$insert, slug, rendered, model.t)
+								v: A3($elm$core$Dict$insert, slug, rendered, model.v)
 							}),
 						$elm$core$Platform$Cmd$none);
 				} else {
@@ -6740,10 +6740,11 @@ var $elm$virtual_dom$VirtualDom$text = _VirtualDom_text;
 var $elm$html$Html$text = $elm$virtual_dom$VirtualDom$text;
 var $author$project$Main$postsMetadata = _List_fromArray(
 	[
-		{u: 'Aug 17, 2026', y: 'implementation-details-of-the-conscious-compiler', C: 'on compilers and minds', r: 'implementation details of the conscious compiler'},
-		{u: 'May 23, 2026', y: 'contact-1997', C: 'contact appreciation post', r: 'contact (1997)'},
-		{u: 'April 26, 2026', y: 'ai-debilitation', C: 'think man think', r: 'ai debilitation and the value of sporadic thoughts'},
-		{u: 'January 21, 2021', y: 'next-gen-generators', C: 'generators beyond the basics', r: 'next(generators)'}
+		{q: 'December 17, 2026', t: 'patterns-of-intelligence', z: 'on games and languages', n: 'patterns of intelligence'},
+		{q: 'Aug 17, 2026', t: 'implementation-details-of-the-conscious-compiler', z: 'on compilers and minds', n: 'implementation details of the conscious compiler'},
+		{q: 'May 23, 2026', t: 'contact-1997', z: 'contact appreciation post', n: 'contact (1997)'},
+		{q: 'April 26, 2026', t: 'ai-debilitation', z: 'think man think', n: 'ai debilitation and the value of sporadic thoughts'},
+		{q: 'January 21, 2021', t: 'next-gen-generators', z: 'generators beyond the basics', n: 'next(generators)'}
 	]);
 var $elm$html$Html$p = _VirtualDom_node('p');
 var $author$project$Main$viewPostTeaser = function (post) {
@@ -6766,14 +6767,14 @@ var $author$project$Main$viewPostTeaser = function (post) {
 						$elm$html$Html$a,
 						_List_fromArray(
 							[
-								$elm$html$Html$Attributes$href('/post/' + post.y),
+								$elm$html$Html$Attributes$href('/post/' + post.t),
 								A2($elm$html$Html$Attributes$style, 'text-decoration', 'none'),
 								A2($elm$html$Html$Attributes$style, 'color', '#0066cc'),
 								A2($elm$html$Html$Attributes$style, 'font-size', '26px')
 							]),
 						_List_fromArray(
 							[
-								$elm$html$Html$text(post.r)
+								$elm$html$Html$text(post.n)
 							]))
 					])),
 				A2(
@@ -6785,14 +6786,14 @@ var $author$project$Main$viewPostTeaser = function (post) {
 					]),
 				_List_fromArray(
 					[
-						$elm$html$Html$text(post.u)
+						$elm$html$Html$text(post.q)
 					])),
 				A2(
 				$elm$html$Html$p,
 				_List_Nil,
 				_List_fromArray(
 					[
-						$elm$html$Html$text(post.C)
+						$elm$html$Html$text(post.z)
 					]))
 			]));
 };
@@ -6865,7 +6866,7 @@ var $author$project$Main$viewPost = F2(
 			A2(
 				$elm$core$List$filter,
 				function (p) {
-					return _Utils_eq(p.y, slug);
+					return _Utils_eq(p.t, slug);
 				},
 				$author$project$Main$postsMetadata));
 		if (!_v0.$) {
@@ -6883,7 +6884,7 @@ var $author$project$Main$viewPost = F2(
 							]),
 						_List_fromArray(
 							[
-								$elm$html$Html$text(post.r)
+								$elm$html$Html$text(post.n)
 							])),
 						A2(
 						$elm$html$Html$p,
@@ -6893,12 +6894,12 @@ var $author$project$Main$viewPost = F2(
 							]),
 						_List_fromArray(
 							[
-								$elm$html$Html$text(post.u)
+								$elm$html$Html$text(post.q)
 							])),
 						A2(
 						$elm$core$Maybe$withDefault,
 						$elm$html$Html$text(''),
-						A2($elm$core$Dict$get, slug, model.t))
+						A2($elm$core$Dict$get, slug, model.v))
 					]));
 		} else {
 			return $author$project$Main$viewNotFound;
@@ -6968,7 +6969,7 @@ var $author$project$Main$view = function (model) {
 					}()
 					]))
 			]),
-		r: 'dankey@blog'
+		n: 'dankey@blog'
 	};
 };
 var $author$project$Main$main = $elm$browser$Browser$application(

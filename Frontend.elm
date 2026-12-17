@@ -33,6 +33,11 @@ markdownToHtml body =
 postsMetadata : List PostMetadata
 postsMetadata =
     [
+      { slug = "patterns-of-intelligence"
+      , title = "patterns of intelligence"
+      , date = "December 17, 2026"
+      , summary = "on games and languages"
+      },
       { slug = "implementation-details-of-the-conscious-compiler"
       , title = "implementation details of the conscious compiler"
       , date = "Aug 17, 2026"
